@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="نزّلّي — تطبيق أندرويد عربي لتنزيل الفيديو من أي رابط، بجودات متعددة حتى 1080p أو صوت MP3، مع قائمة انتظار وسجل تنزيلات." />
+<link rel="icon" href="data:," />
+<title>نزّلّي — تنزيل الفيديو من أي رابط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a1120;
+    --bg-2:#0d1628;
+    --card:#121e33;
+    --card-2:#16253f;
+    --line:rgba(148,184,220,.16);
+    --text:#eef4fb;
+    --muted:#9db4cc;
+    --teal:#14c8b4;
+    --teal-dark:#0aa896;
+    --sky:#38b6e8;
+    --pink:#d63384;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(20,200,180,.16), transparent 60%),
+      radial-gradient(760px 420px at 8% 240px, rgba(56,182,232,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Ad slots ---------- */
+  .ad-slot{
+    margin:18px auto;
+    max-width:728px;
+    min-height:90px;
+    border:1.5px dashed rgba(157,180,204,.45);
+    border-radius:12px;
+    background:rgba(157,180,204,.06);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:var(--muted);
+    text-align:center;
+    padding:10px 16px;
+  }
+  .ad-slot .ad-label{font-family:"Cairo",sans-serif;font-weight:700;font-size:1rem;letter-spacing:.02em}
+  .ad-slot .ad-size{font-size:.8rem;opacity:.75;direction:ltr}
+  @media (max-width:560px){ .ad-slot{min-height:64px} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+    padding-top:34px;padding-bottom:56px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .logo{
+    width:62px;height:62px;border-radius:17px;flex:none;
+    background:linear-gradient(145deg,var(--teal),var(--sky));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 28px rgba(20,200,180,.35);
+  }
+  .logo svg{width:32px;height:32px}
+  .brand .name{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.7rem;line-height:1.2}
+  .brand .sub{color:var(--muted);font-size:.92rem}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(20,200,180,.13);color:#5fe6d4;
+    border:1px solid rgba(20,200,180,.35);
+    padding:4px 14px;border-radius:999px;font-size:.88rem;font-weight:600;
+    margin-bottom:16px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  h1{font-size:clamp(2rem,5.4vw,3.15rem);font-weight:900}
+  h1 .accent{background:linear-gradient(90deg,var(--teal),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero>*{min-width:0}
+  .lead{color:var(--muted);font-size:1.13rem;margin:16px 0 28px;width:min(34em,100%)}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .download-btn{
+    display:inline-flex;align-items:center;gap:12px;
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#04231e;text-decoration:none;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:1.22rem;
+    padding:15px 36px;border-radius:16px;min-height:60px;
+    box-shadow:0 14px 34px rgba(20,200,180,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .download-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(20,200,180,.45)}
+  .download-btn svg{width:26px;height:26px;flex:none}
+  .meta{color:var(--muted);font-size:.92rem}
+  .meta b{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .chip{
+    border:1px solid var(--line);background:rgba(18,30,51,.7);
+    padding:5px 14px;border-radius:999px;font-size:.9rem;color:var(--muted);
+  }
+  .chip b{color:var(--text);font-weight:600}
+
+  /* ---------- Phone mockup ---------- */
+  .phone-zone{display:flex;justify-content:center}
+  .phone{
+    width:min(300px,86vw);
+    background:#0b1526;
+    border:1px solid rgba(148,184,220,.28);
+    border-radius:38px;
+    padding:14px 14px 20px;
+    box-shadow:0 34px 70px rgba(0,0,0,.55), inset 0 0 0 5px #060c17;
+    transform:rotate(-1.6deg);
+  }
+  .phone .notch{width:96px;height:20px;background:#060c17;border-radius:0 0 13px 13px;margin:-14px auto 14px}
+  .phone .app-title{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .phone .app-title .mini-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--teal),var(--sky));display:flex;align-items:center;justify-content:center}
+  .phone .app-title .mini-logo svg{width:18px;height:18px}
+  .phone .app-title b{font-family:"Cairo",sans-serif;font-size:1.12rem}
+  .phone .field{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:11px 14px;color:var(--muted);font-size:.86rem;direction:ltr;text-align:left;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .phone .q-label{font-size:.85rem;color:var(--muted);margin:15px 2px 8px}
+  .phone .qualities{display:flex;flex-wrap:wrap;gap:7px}
+  .phone .q{
+    border:1.5px solid rgba(20,200,180,.5);color:#c9f5ee;border-radius:999px;
+    padding:3px 13px;font-size:.84rem;font-weight:600;
+  }
+  .phone .q.on{background:var(--teal);color:#04231e;border-color:var(--teal)}
+  .phone .go{
+    margin-top:16px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#04231e;font-family:"Cairo",sans-serif;font-weight:800;text-align:center;
+    padding:12px;border-radius:14px;font-size:1.05rem;
+  }
+  .phone .progress{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .phone .progress .row{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted)}
+  .phone .progress .row b{color:var(--text)}
+  .phone .bar{height:8px;border-radius:99px;background:rgba(148,184,220,.18);margin-top:8px;overflow:hidden}
+  .phone .bar i{display:block;height:100%;width:68%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--sky))}
+  .phone .queue{margin-top:12px;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.86rem}
+  .phone .queue .n{
+    width:24px;height:24px;flex:none;border-radius:8px;background:rgba(56,182,232,.18);
+    color:#8fd8f7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0}
+  .sec-head{max-width:640px;margin-bottom:30px}
+  .sec-head h2{font-size:clamp(1.55rem,3.6vw,2.1rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin:8px 0 0}
+
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .feature{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;
+  }
+  .feature .icon{
+    width:46px;height:46px;border-radius:13px;margin-bottom:14px;
+    background:rgba(20,200,180,.13);color:#5fe6d4;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feature .icon svg{width:24px;height:24px}
+  .feature h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
+  .feature p{color:var(--muted);font-size:.95rem;margin:0}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;position:relative;
+  }
+  .step .num{
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:2.5rem;line-height:1;
+    background:linear-gradient(180deg,var(--teal),var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:12px;
+  }
+  .step h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--muted);margin:0;font-size:.97rem}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:780px}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  summary{
+    cursor:pointer;list-style:none;padding:17px 20px;min-height:56px;
+    font-family:"Cairo",sans-serif;font-weight:700;font-size:1.04rem;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{
+    flex:none;width:30px;height:30px;border-radius:9px;
+    background:rgba(20,200,180,.13);color:#5fe6d4;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.25rem;font-weight:600;transition:transform .2s ease;
+  }
+  details[open] summary .plus{transform:rotate(45deg)}
+  details .answer{padding:0 20px 19px;color:var(--muted)}
+  details .answer p{margin:0 0 10px}
+  details .answer p:last-child{margin-bottom:0}
+  details .answer ol{margin:6px 0 10px;padding-inline-start:22px}
+  details .answer code{
+    direction:ltr;unicode-bidi:embed;background:rgba(56,182,232,.13);color:#a8e2fa;
+    padding:1px 8px;border-radius:6px;font-size:.92em;
+  }
+
+  /* ---------- Final CTA / footer ---------- */
+  .final-cta{
+    text-align:center;background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:24px;padding:44px 24px;margin:10px 0 8px;
+  }
+  .final-cta h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800;margin-bottom:10px}
+  .final-cta p{color:var(--muted);margin:0 auto 26px;max-width:30em}
+  footer{padding-top:26px;padding-bottom:40px;color:var(--muted);font-size:.9rem;text-align:center}
+  footer .note{max-width:44em;margin:0 auto}
+
+
+  @media (max-width:900px){
+    .features{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;gap:36px;padding-top:22px;text-align:center}
+    .brand{justify-content:center}
+    .lead{margin-inline:auto;padding-inline:6px}
+    .cta-row{justify-content:center}
+    .chips{justify-content:center}
+    .steps{grid-template-columns:1fr}
+    .phone{transform:none}
+  }
+  @media (max-width:480px){
+    .features{grid-template-columns:1fr}
+    .download-btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .download-btn,summary .plus{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- مساحة إعلانية علوية: الصق كود الإعلان هنا -->
+  <div class="ad-slot" aria-label="مساحة إعلانية">
+    <span class="ad-label">مساحة إعلانية</span>
+    <span class="ad-size">728 × 90</span>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <div>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04231e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+      </span>
+      <span>
+        <span class="name">نزّلّي</span><br />
+        <span class="sub">تنزيل الفيديو من أي رابط</span>
+      </span>
+    </div>
+
+    <span class="badge"><span class="dot"></span> الإصدار 1.10 — أحدث نسخة</span>
+    <h1>انسخ الرابط…<br />و<span class="accent">نزّلّي</span> يخلّص الباقي</h1>
+    <p class="lead">
+      تطبيق أندرويد عربي بالكامل بينزّل أي فيديو من رابطه مباشرة على موبايلك،
+      بالجودة اللي تختارها — لحد 1080p أو صوت MP3 بس — وبيكمّل التنزيل في
+      الخلفية حتى لو قفلت التطبيق.
+    </p>
+
+    <div class="cta-row" id="download">
+      <a class="download-btn" href="https://drive.google.com/uc?export=download&amp;id=1V6llU0NKf1wo1bFnWMdoX9JtdUq8M5g_" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        تحميل التطبيق مجانًا
+      </a>
+      <p class="meta"><b>APK</b> · حوالي <b>63 ميجا</b><br />يعمل على <b>أندرويد 8</b> فأحدث</p>
+    </div>
+
+    <div class="chips">
+      <span class="chip">جودة حتى <b>1080p</b></span>
+      <span class="chip">صوت <b>MP3</b></span>
+      <span class="chip">قائمة انتظار</span>
+      <span class="chip">واجهة عربية</span>
+      <span class="chip"><b>مجاني</b></span>
+    </div>
+  </div>
+
+  <div class="phone-zone" aria-hidden="true">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="app-title">
+        <span class="mini-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#04231e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        </span>
+        <b>نزّلّي</b>
+      </div>
+      <div class="field">https://…/watch?v=video-link</div>
+      <p class="q-label">اختر الجودة</p>
+      <div class="qualities">
+        <span class="q on">1080p</span><span class="q">720p</span><span class="q">480p</span><span class="q">360p</span><span class="q">MP3</span>
+      </div>
+      <div class="go">تنزيل</div>
+      <div class="progress">
+        <div class="row"><span>جاري التنزيل في الخلفية</span><b>68%</b></div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="queue"><span class="n">2</span> رابطين في قائمة الانتظار، هينزلوا ورا بعض</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="features-title">
+    <div class="sec-head">
+      <h2 id="features-title">ليه نزّلّي؟</h2>
+      <p>كل اللي تحتاجه عشان تحفظ أي فيديو على موبايلك، من غير تعقيد ومن غير ما تتنقل بين مواقع مليانة إعلانات.</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+        <h3>من أي رابط</h3>
+        <p>الصق رابط الفيديو من أي موقع أو تطبيق، ونزّلّي هيتعرف عليه ويبدأ التنزيل على طول.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></span>
+        <h3>جودات على مزاجك</h3>
+        <p>أفضل جودة حتى 1080p، أو 720 و480 و360 لو النت ضعيف، أو صوت MP3 بس لو عايز الصوت لوحده.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+        <h3>قائمة انتظار</h3>
+        <p>حط كذا رابط ورا بعض وسيبهم؛ التطبيق بينزّلهم بالترتيب واحد ورا التاني تلقائيًا.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>
+        <h3>في الخلفية واستكمال</h3>
+        <p>التنزيل بيكمّل وانت بتستخدم موبايلك عادي، وتقدر توقّفه مؤقتًا وتستكمله من مكان ما وقف.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <h3>سجل تنزيلات</h3>
+        <p>كل اللي نزّلته في مكان واحد: افتحه، شاركه مع صحابك، أو احذفه بضغطة واحدة.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></span>
+        <h3>ريلز إنستجرام</h3>
+        <p>سجّل دخولك مرة واحدة جوه التطبيق، وبعدها نزّل الريلز اللي تعجبك بسهولة.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span>
+        <h3>مشاركة مباشرة</h3>
+        <p>من أي تطبيق اضغط «مشاركة» واختار نزّلّي، والرابط هيوصل جاهز للتنزيل من غير نسخ ولصق.</p>
+      </article>
+      <article class="feature">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M9 4v2c0 4-2.5 7.5-5.5 9.5M6.5 9c1.2 3 3.8 5.8 7 7"/><path d="m13 20 4.5-10L22 20M14.8 16.5h5.4"/></svg></span>
+        <h3>عربي بالكامل</h3>
+        <p>واجهة عربية واضحة من أول شاشة لآخر رسالة، مصممة تبقى سهلة على أي حد.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="sec-head">
+      <h2 id="how-title">إزاي تستخدمه؟</h2>
+      <p>ثلاث خطوات بس، والفيديو يبقى على موبايلك.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="num">١</div>
+        <h3>انسخ رابط الفيديو</h3>
+        <p>من يوتيوب أو فيسبوك أو تيك توك أو أي مكان، انسخ رابط الفيديو اللي عايز تنزّله — أو شاركه مباشرة لنزّلّي.</p>
+      </article>
+      <article class="step">
+        <div class="num">٢</div>
+        <h3>الصقه واختر الجودة</h3>
+        <p>افتح نزّلّي والصق الرابط، واختر الجودة المناسبة: لحد 1080p، أو جودة أخف للنت الضعيف، أو MP3 للصوت بس.</p>
+      </article>
+      <article class="step">
+        <div class="num">٣</div>
+        <h3>اضغط تنزيل وخلاص</h3>
+        <p>التنزيل بيشتغل في الخلفية، وتقدر تضيف روابط تانية لقائمة الانتظار. هتلاقي الملف جاهز في سجل التنزيلات.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <div class="sec-head">
+      <h2 id="faq-title">أسئلة شائعة</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>إزاي أثبّت التطبيق وهو مش على متجر جوجل بلاي؟<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer">
+          <p>نزّلّي بيتحمّل كملف APK مباشرة من الصفحة دي. خطوات التثبيت:</p>
+          <ol>
+            <li>اضغط زر «تحميل التطبيق» واستنى لما الملف يخلص تحميل.</li>
+            <li>افتح الملف من إشعار التحميل أو من مجلد التنزيلات.</li>
+            <li>لو ظهرت رسالة إن التثبيت من مصادر غير معروفة مقفول، اضغط «الإعدادات» وفعّل خيار «السماح بالتثبيت من هذا المصدر» للمتصفح اللي حمّلت منه، وبعدين ارجع واضغط «تثبيت».</li>
+          </ol>
+          <p>دي خطوة عادية لأي تطبيق بيتحمّل من بره المتجر، وبتتعمل مرة واحدة بس.</p>
+        </div>
+      </details>
+      <details>
+        <summary>هل التطبيق مجاني؟<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer">
+          <p>أيوه، تحميل نزّلّي واستخدامه مجاني بالكامل، بكل مميزاته: الجودات المختلفة، قائمة الانتظار، وسجل التنزيلات.</p>
+        </div>
+      </details>
+      <details>
+        <summary>الملفات اللي بنزّلها بتتحفظ فين؟<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer">
+          <p>في مجلد <code>Downloads/Nazzelly</code> على موبايلك، فتقدر توصلها من مدير الملفات أو من معرض الصور والفيديو. وكمان هتلاقيها مرتبة جوه التطبيق في «سجل التنزيلات» عشان تفتحها أو تشاركها على طول.</p>
+        </div>
+      </details>
+      <details>
+        <summary>إزاي أنزّل ريلز إنستجرام؟<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer">
+          <p>افتح قسم «ريلز إنستجرام» جوه التطبيق وسجّل دخولك بحسابك مرة واحدة، وبعدها الصق رابط الريل وهيتنزّل زي أي فيديو تاني.</p>
+        </div>
+      </details>
+      <details>
+        <summary>بيشتغل على موبايلي؟<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer">
+          <p>نزّلّي بيشتغل على أي موبايل أندرويد بإصدار 8 أو أحدث. حجم ملف التثبيت حوالي 63 ميجا.</p>
+        </div>
+      </details>
+      <details>
+        <summary>لو النت قطع أثناء التنزيل، أبدأ من الأول؟<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer">
+          <p>لأ. التطبيق بيحفظ الجزء اللي نزل، وتقدر تضغط «استكمال» وهيكمّل من مكان ما وقف. ونفس الكلام لو وقّفت التنزيل بنفسك مؤقتًا.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-label="تحميل التطبيق">
+    <div class="final-cta">
+      <h2>جاهز تنزّل أول فيديو؟</h2>
+      <p>حمّل نزّلّي دلوقتي، والصق أي رابط، وسيب الباقي عليه.</p>
+      <a class="download-btn" href="https://drive.google.com/uc?export=download&amp;id=1V6llU0NKf1wo1bFnWMdoX9JtdUq8M5g_" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        تحميل نزّلّي — إصدار 1.10
+      </a>
+      <p class="meta" style="margin-top:16px">APK · حوالي 63 ميجا · أندرويد 8 فأحدث · مجاني</p>
+    </div>
+  </section>
+
+  <!-- مساحة إعلانية سفلية: الصق كود الإعلان هنا -->
+  <div class="ad-slot" aria-label="مساحة إعلانية">
+    <span class="ad-label">مساحة إعلانية</span>
+    <span class="ad-size">728 × 90</span>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <p class="note">نزّلّي — إصدار 1.10. استخدم التطبيق لتنزيل المحتوى اللي ليك حق الاحتفاظ بيه، واحترم حقوق أصحاب المحتوى الأصلي.</p>
+</footer>
+
+
+</body>
+</html>
